@@ -1,0 +1,6 @@
+@ProductCatalog.API_HostAddress = http://localhost:5000
+
+GET {{ProductCatalog.API_HostAddress}}/api/v1/products/
+Accept: application/json
+
+###
