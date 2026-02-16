@@ -55,6 +55,13 @@ public class OrderRepository : IOrderRepository
             .FirstOrDefaultAsync(o => o.Id == id);
     }
 
+    public async Task<IEnumerable<Order>> GetAllAsync()
+    {
+        return await _context.Orders
+            .Include(o => o.Items)
+            .ToListAsync();
+    }
+
     public async Task AddAsync(Order order)
     {
         await _context.Orders.AddAsync(order);

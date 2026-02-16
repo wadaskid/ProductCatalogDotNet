@@ -14,6 +14,7 @@ public interface IProductRepository
 public interface IOrderRepository
 {
     Task<Order?> GetByIdAsync(Guid id);
+    Task<IEnumerable<Order>> GetAllAsync();
     Task AddAsync(Order order);
 }
 

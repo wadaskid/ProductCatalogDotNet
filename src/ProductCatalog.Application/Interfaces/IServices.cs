@@ -15,4 +15,5 @@ public interface IOrderService
 {
     Task<OrderDto> PlaceOrderAsync(PlaceOrderDto placeOrderDto);
     Task<OrderDto?> GetOrderByIdAsync(Guid id);
+    Task<IEnumerable<OrderDto>> GetAllOrdersAsync();
 }

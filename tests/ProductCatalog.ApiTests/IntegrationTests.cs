@@ -125,4 +125,28 @@ public class IntegrationTests : IClassFixture<CustomWebApplicationFactory<Progra
         var product = await productResponse.Content.ReadFromJsonAsync<ProductDto>();
         Assert.Equal(initialStock, successfulOrders + product!.StockQuantity);
     }
+
+    [Fact]
+    public async Task GetAllOrders_ReturnsOrders_WhenOrdersExist()
+    {
+        // Arrange
+        var productId = Guid.NewGuid();
+        await SeedProduct(new Product(productId, "Test Product", "Desc", 100m, 10));
+
+        var orderRequest = new PlaceOrderDto(new List<OrderItemRequestDto>
+        {
+            new OrderItemRequestDto(productId, 1)
+        });
+
+        await _client.PostAsJsonAsync("/api/v1/orders", orderRequest);
+
+        // Act
+        var response = await _client.GetAsync("/api/v1/orders");
+
+        // Assert
+        response.EnsureSuccessStatusCode();
+        var orders = await response.Content.ReadFromJsonAsync<List<OrderDto>>();
+        Assert.NotNull(orders);
+        Assert.NotEmpty(orders);
+    }
 }

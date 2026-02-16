@@ -73,4 +73,10 @@ public class OrderService : IOrderService
         var order = await _unitOfWork.Orders.GetByIdAsync(id);
         return _mapper.Map<OrderDto>(order);
     }
+
+    public async Task<IEnumerable<OrderDto>> GetAllOrdersAsync()
+    {
+        var orders = await _unitOfWork.Orders.GetAllAsync();
+        return _mapper.Map<IEnumerable<OrderDto>>(orders);
+    }
 }

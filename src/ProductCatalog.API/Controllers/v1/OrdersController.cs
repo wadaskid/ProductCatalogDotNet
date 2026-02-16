@@ -21,19 +21,15 @@ public class OrdersController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<OrderDto>> PlaceOrder(PlaceOrderDto placeOrderDto)
     {
-        try
-        {
-            var order = await _orderService.PlaceOrderAsync(placeOrderDto);
-            return CreatedAtAction(nameof(GetOrder), new { id = order.Id, version = "1.0" }, order);
-        }
-        catch (InsufficientStockException ex)
-        {
-            return BadRequest(new { error = ex.Message });
-        }
-        catch (KeyNotFoundException ex)
-        {
-            return NotFound(new { error = ex.Message });
-        }
+        var order = await _orderService.PlaceOrderAsync(placeOrderDto);
+        return CreatedAtAction(nameof(GetOrder), new { id = order.Id, version = "1.0" }, order);
+    }
+
+    [HttpGet]
+    public async Task<ActionResult<IEnumerable<OrderDto>>> GetAll()
+    {
+        var orders = await _orderService.GetAllOrdersAsync();
+        return Ok(orders);
     }
 
     [HttpGet("{id}")]
