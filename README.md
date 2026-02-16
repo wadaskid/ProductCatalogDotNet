@@ -41,7 +41,3 @@ A production-grade C# Web API built with ASP.NET Core, following Clean Architect
 - **Domain-Centric Logic:** Stock management logic (adding/removing stock) is encapsulated within the `Product` entity to ensure business rules are always enforced.
 - **Unit of Work:** Implemented to ensure that the creation of an `Order` and the decrementing of `Product` stock happen within a single atomic database transaction.
 - **API Versioning:** Versioning is implemented via the URL path (`/api/v1/...`) to ensure backward compatibility as the API evolves.
-
-## 📝 Important Notes
-- **Environment:** While initially requested for .NET 8, the project currently targets .NET 10 to align with the provided environment's available SDKs and package versions.
-- **Error Handling:** A global middleware handles all exceptions, returning standard `RFC 7807 Problem Details` responses.
